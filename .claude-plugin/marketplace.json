@@ -21,6 +21,41 @@
       "name": "pr-reviewer",
       "source": "./plugins/agent-plugins/pr-reviewer",
       "description": "Review a PR or diff against Sensa conventions and correctness; stage severity-ranked findings as comments without approving or merging"
+    },
+    {
+      "name": "platform-services",
+      "source": "./plugins/vertical-plugins/platform-services",
+      "description": "Unity platform service work: scaffold FastAPI services and endpoints, author/test Alembic migrations, add storage-service providers"
+    },
+    {
+      "name": "dataops",
+      "source": "./plugins/vertical-plugins/dataops",
+      "description": "Config-driven Mage pipelines and tenant operations: scaffold pipeline blocks, validate tenant YAML, onboard new tenants"
+    },
+    {
+      "name": "service-scaffolder",
+      "source": "./plugins/agent-plugins/service-scaffolder",
+      "description": "Scaffold a new FastAPI service or endpoint to Sensa conventions; reviewable output, never deploys"
+    },
+    {
+      "name": "migration-author",
+      "source": "./plugins/agent-plugins/migration-author",
+      "description": "Author and locally test an Alembic migration (upgrade + downgrade); never runs against a non-local DB"
+    },
+    {
+      "name": "pipeline-builder",
+      "source": "./plugins/agent-plugins/pipeline-builder",
+      "description": "Scaffold/modify config-driven Mage pipeline blocks with tenant YAML and InfluxDB I/O; never backfills prod"
+    },
+    {
+      "name": "tenant-onboarder",
+      "source": "./plugins/agent-plugins/tenant-onboarder",
+      "description": "Onboard a new tenant across dataops/unity-api/mlops: scaffold + validate config, read-only smoke checks"
+    },
+    {
+      "name": "sensa-connectors",
+      "source": "./plugins/partner-built/sensa",
+      "description": "Sensa-built MCP data connectors: data-explorer (Neo4j + InfluxDB) and the unity storage-service proxy"
     }
   ]
 }

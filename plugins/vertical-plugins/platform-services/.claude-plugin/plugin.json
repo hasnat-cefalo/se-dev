@@ -1,0 +1,8 @@
+{
+  "name": "platform-services",
+  "version": "0.1.0",
+  "description": "Unity platform service work: scaffold FastAPI services and endpoints, author and test Alembic migrations, and add storage-service backend providers — all to Sensa conventions",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

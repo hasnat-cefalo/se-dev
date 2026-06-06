@@ -1,0 +1,8 @@
+{
+  "name": "service-scaffolder",
+  "version": "0.1.0",
+  "description": "Scaffold a new FastAPI service or endpoint to Sensa conventions (layered, structlog, Dockerfile, tests); reviewable output, never deploys",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

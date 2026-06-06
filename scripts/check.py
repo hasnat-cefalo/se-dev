@@ -136,6 +136,40 @@ for md in sorted(PLUGINS.glob("agent-plugins/*/agents/*.md")):
         err(f"frontmatter: {rel(md)}: {e}")
 
 
+# --- 3b. skill + command frontmatter ---------------------------------------
+# Catches malformed SKILL.md / command frontmatter (missing closing ---,
+# unquoted ': ' breaking the YAML scalar, missing keys) — the kind of thing
+# `claude plugin validate` does not flag but that breaks skill/command loading.
+def check_frontmatter(md: Path, required: tuple[str, ...]) -> None:
+    global checked
+    checked += 1
+    text = md.read_text()
+    if not text.startswith("---"):
+        err(f"frontmatter: {rel(md)}: missing leading ---")
+        return
+    try:
+        _, fm, _ = text.split("---", 2)
+        meta = yaml.safe_load(fm)
+    except ValueError:
+        err(f"frontmatter: {rel(md)}: missing closing ---")
+        return
+    except yaml.YAMLError as e:
+        err(f"frontmatter: {rel(md)}: invalid YAML ({e})")
+        return
+    if not isinstance(meta, dict):
+        err(f"frontmatter: {rel(md)}: frontmatter is not a mapping")
+        return
+    for k in required:
+        if k not in meta:
+            err(f"frontmatter: {rel(md)}: missing '{k}'")
+
+
+for sk in sorted(PLUGINS.glob("*/*/skills/*/SKILL.md")):
+    check_frontmatter(sk, ("name", "description"))
+for cmd in sorted(PLUGINS.glob("*/*/commands/*.md")):
+    check_frontmatter(cmd, ("description",))
+
+
 # --- 4. reference resolution -----------------------------------------------
 def check_refs(yml: Path) -> None:
     try:

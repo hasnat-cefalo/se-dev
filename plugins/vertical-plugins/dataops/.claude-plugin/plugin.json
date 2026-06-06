@@ -1,0 +1,8 @@
+{
+  "name": "dataops",
+  "version": "0.1.0",
+  "description": "Config-driven Mage data pipelines and tenant operations: scaffold pipeline blocks, validate tenant YAML, and onboard new tenants across dataops/unity-api/mlops",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

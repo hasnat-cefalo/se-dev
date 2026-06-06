@@ -1,0 +1,8 @@
+{
+  "name": "migration-author",
+  "version": "0.1.0",
+  "description": "Author and locally test an Alembic migration (upgrade + downgrade, models re-exported); never runs against a non-local DB",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

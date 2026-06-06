@@ -1,0 +1,8 @@
+{
+  "name": "sensa-connectors",
+  "version": "0.1.0",
+  "description": "Sensa-built MCP data connectors: the data-explorer knowledge-graph/time-series server (Neo4j + InfluxDB) and the unity storage-service data-access proxy",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "data-explorer": {
+      "type": "http",
+      "url": "${DATA_EXPLORER_MCP_URL}"
+    },
+    "storage-service": {
+      "type": "http",
+      "url": "${STORAGE_SERVICE_MCP_URL}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tenant-onboarder",
+  "version": "0.1.0",
+  "description": "Onboard a new tenant across dataops/unity-api/mlops: scaffold + validate config and run read-only connectivity smoke checks; no prod writes",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

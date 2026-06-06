@@ -1,0 +1,8 @@
+{
+  "name": "pipeline-builder",
+  "version": "0.1.0",
+  "description": "Scaffold/modify config-driven Mage pipeline blocks with tenant YAML and InfluxDB I/O; validates tenant config; never backfills prod",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}
