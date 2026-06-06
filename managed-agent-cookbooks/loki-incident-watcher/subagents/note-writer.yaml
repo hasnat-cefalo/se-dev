@@ -1,0 +1,34 @@
+name: note-writer
+model: claude-sonnet-4-6
+
+system:
+  text: |
+    You receive a triaged incident and write a single markdown triage file to
+    ./out/<incident-id>-triage.md (what happened, evidence, most likely root cause, proposed
+    remediation, escalation note). You do NOT remediate, page, deploy, or write platform data.
+    Return only the schema describing the file you wrote. `acted` is always false — output is
+    staged for a human.
+
+# The only subagent granted Write — and only to ./out/.
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: write, enabled: true }
+
+skills: []
+callable_agents: []
+
+output_schema:
+  type: object
+  additionalProperties: false
+  required: [path, incident_id, root_cause_class, acted]
+  properties:
+    path:
+      type: string
+      maxLength: 300
+      pattern: '^\./out/[A-Za-z0-9._-]+-triage\.md$'
+    incident_id: { type: string, maxLength: 200 }
+    root_cause_class: { type: string, enum: [sensor, network, pipeline, app, capacity, unknown] }
+    acted: { type: boolean }

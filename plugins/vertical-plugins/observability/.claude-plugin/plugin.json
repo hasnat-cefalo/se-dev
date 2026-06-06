@@ -1,0 +1,8 @@
+{
+  "name": "observability",
+  "version": "0.1.0",
+  "description": "Incident triage for the Sensa platform: Loki logs, Sentry issues, and data-quality alerts — gather context, classify root cause, and stage remediation + escalation for a human",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

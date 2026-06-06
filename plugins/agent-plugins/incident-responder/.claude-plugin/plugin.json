@@ -1,0 +1,8 @@
+{
+  "name": "incident-responder",
+  "version": "0.1.0",
+  "description": "Triage Loki/Sentry/data-quality incidents read-only: gather context, classify root cause, stage remediation + escalation for a human; never remediates prod",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

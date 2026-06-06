@@ -1,0 +1,8 @@
+{
+  "name": "ml-ops",
+  "version": "0.1.0",
+  "description": "Model lifecycle for Sensa time-series: evaluate/compare anomaly + forecast models, tune thresholds, run MLflow experiments, and draft Azure ML deployments — staged for human-gated release",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

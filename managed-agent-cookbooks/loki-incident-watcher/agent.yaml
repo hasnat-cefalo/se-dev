@@ -1,0 +1,38 @@
+name: loki-incident-watcher
+# Triage tier → Sonnet (cost-aware).
+model: claude-sonnet-4-6
+
+system:
+  # One source, two wrappers: reuse the interactive incident-responder prompt.
+  file: ../../plugins/agent-plugins/incident-responder/agents/incident-responder.md
+  append: |
+    You are running headless on a schedule / on alert events. For each incident in scope,
+    gather read-only context, classify the root cause, and write a triage file at
+    ./out/<incident-id>-triage.md via the note-writer subagent. Do NOT remediate, page,
+    silence alerts, deploy, or write platform data — a human acts on your output. Delegate
+    log/issue gathering to the log-reader subagent. Return only schema-validated results.
+
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: grep, enabled: true }
+      - { name: glob, enabled: true }
+  - { type: mcp_toolset, mcp_server_name: sentry, default_config: { enabled: true } }
+  - { type: mcp_toolset, mcp_server_name: loki, default_config: { enabled: true } }
+  - { type: mcp_toolset, mcp_server_name: data-explorer, default_config: { enabled: true } }
+  - { type: mcp_toolset, mcp_server_name: storage-service, default_config: { enabled: true } }
+
+mcp_servers:
+  - { type: url, name: sentry, url: "${SENTRY_MCP_URL}" }
+  - { type: url, name: loki, url: "${LOKI_MCP_URL}" }
+  - { type: url, name: data-explorer, url: "${DATA_EXPLORER_MCP_URL}" }
+  - { type: url, name: storage-service, url: "${STORAGE_SERVICE_MCP_URL}" }
+
+skills:
+  - { from_plugin: ../../plugins/agent-plugins/incident-responder }
+
+callable_agents:
+  - { manifest: ./subagents/log-reader.yaml }
+  - { manifest: ./subagents/note-writer.yaml }

@@ -1,0 +1,18 @@
+[
+  {
+    "event": "scheduled.poll",
+    "description": "Poll Loki for new error/anomaly patterns in the last interval across configured services. For each distinct incident, call log-reader to gather evidence, classify the root cause, then call note-writer to stage ./out/<incident-id>-triage.md. Do not remediate."
+  },
+  {
+    "event": "loki.alert",
+    "description": "A Loki/Grafana alert fired. Triage it immediately: log-reader gathers logs + correlates Sentry/DQ context, then note-writer stages a triage file for the on-call human."
+  },
+  {
+    "event": "sentry.new_issue",
+    "description": "A new Sentry issue appeared. Triage the stacktrace + release range and stage a triage file; never resolve or assign in Sentry."
+  },
+  {
+    "event": "data_quality.alert",
+    "description": "A data-quality threshold was breached (missing-data / frozen-sensor / anomaly-rate). Triage whether it is a real sensor problem or an ingest/pipeline gap and stage the report."
+  }
+]

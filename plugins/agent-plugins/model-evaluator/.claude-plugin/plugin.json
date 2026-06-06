@@ -1,0 +1,8 @@
+{
+  "name": "model-evaluator",
+  "version": "0.1.0",
+  "description": "Backtest and compare time-series anomaly/forecast models, tune thresholds, and track runs in MLflow; evaluation only, never deploys",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

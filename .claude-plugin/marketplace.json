@@ -56,6 +56,31 @@
       "name": "sensa-connectors",
       "source": "./plugins/partner-built/sensa",
       "description": "Sensa-built MCP data connectors: data-explorer (Neo4j + InfluxDB) and the unity storage-service proxy"
+    },
+    {
+      "name": "observability",
+      "source": "./plugins/vertical-plugins/observability",
+      "description": "Incident triage across Loki logs, Sentry issues, and data-quality alerts: classify root cause and stage remediation + escalation"
+    },
+    {
+      "name": "ml-ops",
+      "source": "./plugins/vertical-plugins/ml-ops",
+      "description": "Time-series model lifecycle: evaluate/compare anomaly + forecast models, tune thresholds, MLflow runs, and draft Azure ML deployments"
+    },
+    {
+      "name": "incident-responder",
+      "source": "./plugins/agent-plugins/incident-responder",
+      "description": "Triage Loki/Sentry/data-quality incidents read-only and stage remediation + escalation for a human; never remediates prod"
+    },
+    {
+      "name": "model-evaluator",
+      "source": "./plugins/agent-plugins/model-evaluator",
+      "description": "Backtest and compare time-series anomaly/forecast models, tune thresholds, track runs in MLflow; evaluation only"
+    },
+    {
+      "name": "model-deployer",
+      "source": "./plugins/agent-plugins/model-deployer",
+      "description": "Draft + locally smoke-test an Azure ML deployment (score.py, env, endpoint config, MLflow registration); never touches a prod endpoint"
     }
   ]
 }

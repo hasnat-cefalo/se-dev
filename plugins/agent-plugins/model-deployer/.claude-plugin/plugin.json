@@ -1,0 +1,8 @@
+{
+  "name": "model-deployer",
+  "version": "0.1.0",
+  "description": "Draft + locally smoke-test an Azure ML deployment (score.py, env, endpoint config, MLflow registration); never touches a prod endpoint",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}
