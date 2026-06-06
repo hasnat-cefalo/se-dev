@@ -1,5 +1,8 @@
 # Roadmap
 
+> **Status: all milestones (M0–M4) complete** — `main` @ a4e9f36. 5 verticals · 9 agents ·
+> 1 connector · 2 cookbooks, behind a 227-check eval suite and 5 CI workflows.
+
 ## Locked decisions (2026-06-06)
 
 | Decision | Choice |
@@ -9,7 +12,7 @@
 | Runtime | **Reuse `jira-claude-orchestrator`** as the execution engine; this repo is the library |
 | Distribution | **Personal-first** — local marketplace; defer sensa-lab org rollout + team governance |
 
-## M0 — Rails (week 1)
+## M0 — Rails ✅
 
 Goal: an empty-but-valid marketplace that turns CI green, so every later plugin is
 validated automatically.
@@ -23,7 +26,7 @@ validated automatically.
 
 **Exit:** `python scripts/check.py` passes; `claude plugin validate` passes in CI.
 
-## M1 — dev-workflow (weeks 2–3)
+## M1 — dev-workflow ✅
 
 The highest-leverage loop, built on `jira-claude-orchestrator`.
 
@@ -46,13 +49,13 @@ The highest-leverage loop, built on `jira-claude-orchestrator`.
 **Safety:** stage PRs/comments only; never auto-merge or push to `main`; cost budget per
 ticket; Sonnet for review, Opus for implementation.
 
-## M2 — platform-services + dataops (weeks 4–6)
+## M2 — platform-services + dataops ✅
 
 - `service-scaffolder`, `migration-author` (platform-services)
 - `pipeline-builder`, `tenant-onboarder` (dataops)
 - Wire `storage-service` + `data-explorer` MCP connectors under `partner-built/sensa/`
 
-## M3 — observability + ml-ops (weeks 7–9)
+## M3 — observability + ml-ops ✅
 
 - `incident-responder` + headless `loki-incident-watcher` (Loki/Sentry + data-explorer)
 - `anomaly-pipeline-eval`, `model-deploy` (ml-ops)

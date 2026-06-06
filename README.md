@@ -11,32 +11,75 @@ It is the engineering-domain analog of Anthropic's
 reference repo: the same marketplace architecture (verticals → agents → cookbooks →
 validation rails), rebuilt around real platform-engineering work instead of finance.
 
-> **Status: planning / scaffolding.** See [docs/ROADMAP.md](docs/ROADMAP.md) for the
-> phased plan and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+> **Status: complete (v0.1).** 5 verticals · 9 agents · 1 connector · 2 headless cookbooks ·
+> 21 skills · 12 commands, behind a 227-check eval suite and 5 CI workflows. See
+> [docs/ROADMAP.md](docs/ROADMAP.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and
+> [docs/EVALS.md](docs/EVALS.md).
 
-## What's here
+## Plugins
+
+**Verticals** (skills + commands + MCP connectors):
+
+| Vertical | Covers |
+|----------|--------|
+| `dev-workflow` | Jira→PR, code review, release notes, conventional commits |
+| `platform-services` | scaffold FastAPI services/endpoints, Alembic migrations, storage providers |
+| `dataops` | Mage pipelines, tenant-config validation, tenant onboarding |
+| `observability` | Loki / Sentry / data-quality incident triage |
+| `ml-ops` | anomaly + forecast model eval, threshold tuning, MLflow, Azure ML deploy |
+
+**Agents** (interactive; the most automatable have a headless twin): `ticket-shipper`,
+`pr-reviewer`, `service-scaffolder`, `migration-author`, `pipeline-builder`,
+`tenant-onboarder`, `incident-responder`, `model-evaluator`, `model-deployer`.
+
+**Connector:** `sensa-connectors` — data-explorer (Neo4j + InfluxDB) + storage-service MCP.
+**Headless cookbooks:** `nightly-pr-triager`, `loki-incident-watcher`.
+
+## Layout
 
 ```
 plugins/
   vertical-plugins/      # source of truth: skills + commands + MCP connectors
   agent-plugins/         # named agents (prompt + vendored skills) — interactive
-  partner-built/sensa/   # Sensa-specific MCP connectors (storage-service, data-explorer)
-managed-agent-cookbooks/ # the same agents, headless (agent.yaml + leaf subagents)
-scripts/                 # check / validate / version-bump / sync / deploy rails
-docs/                    # ROADMAP.md, ARCHITECTURE.md
+  partner-built/sensa/   # Sensa MCP connectors (data-explorer, storage-service)
+managed-agent-cookbooks/ # headless agents (agent.yaml + leaf subagents)
+scripts/                 # check / validate / version-bump / sync / deploy / cost rails
+tests/                   # pytest eval/regression suite (runs in CI)
+evals/                   # behavioral golden tasks
+docs/                    # ROADMAP, ARCHITECTURE, EVALS
 ```
 
 ## Runtime
 
 This repo is the **library** (the *what*). It does not run agents itself. The
 **execution engine** is the existing [`jira-claude-orchestrator`](../jira-claude-orchestrator)
-(Jira ticket → git worktree → Claude session → review → tests → PR → Jira comment).
-See [docs/ARCHITECTURE.md#runtime-contract](docs/ARCHITECTURE.md) for how the two connect.
+(Jira ticket → git worktree → Claude session → review → tests → PR), plus the Claude
+Managed Agents API for the headless cookbooks. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the runtime contract.
 
-## Install (planned)
+## Install
 
 ```bash
-claude plugin marketplace add ./se-dev          # local marketplace (personal)
+claude plugin marketplace add ./se-dev      # local marketplace
+# verticals (slash commands + auto-triggered skills):
 claude plugin install dev-workflow@claude-for-sensa-engineering
+claude plugin install platform-services@claude-for-sensa-engineering
+# named agents:
 claude plugin install ticket-shipper@claude-for-sensa-engineering
+claude plugin install pr-reviewer@claude-for-sensa-engineering
+# Sensa data connectors (used by incident-responder, etc.):
+claude plugin install sensa-connectors@claude-for-sensa-engineering
 ```
+
+## Develop
+
+```bash
+python3 scripts/check.py             # manifest + cross-ref + byte-identical vendoring lint
+python3 scripts/sync-agent-skills.py # propagate a vertical skill edit into agent bundles
+pytest tests/                        # eval/regression suite (227 checks)
+bash scripts/test-cookbooks.sh       # dry-run validate the headless cookbooks
+```
+
+See [CLAUDE.md](CLAUDE.md) for contributor conventions and [docs/EVALS.md](docs/EVALS.md)
+for the validation rails. **Note:** local `claude plugin validate` needs CLI ≥ 2.1.143 if you
+add `displayName` to marketplace entries (omitted for now for older-CLI compatibility).

@@ -53,11 +53,14 @@ docs/                                 # ROADMAP.md, ARCHITECTURE.md
 ```bash
 python3 scripts/check.py        # manifest + cross-reference + skill-drift lint (run before commit)
 python3 scripts/sync-agent-skills.py   # propagate a vertical skill edit into agent bundles
+pytest tests/                   # eval/regression suite (frontmatter, vendoring, guardrails, …)
+bash scripts/test-cookbooks.sh  # dry-run validate the headless cookbooks
 claude plugin validate .claude-plugin/marketplace.json
 ```
 
 `check.py` self-installs the version-bump hook (`git config core.hooksPath .githooks`).
-CI runs `check`, `plugin-validate`, `secret-scan`, and `version-bump` on every PR.
+CI runs `check`, `evals`, `plugin-validate`, `secret-scan`, and `version-bump` on every PR.
+See [docs/EVALS.md](docs/EVALS.md) for what each rail guarantees.
 
 > **Do NOT `pre-commit install`.** This repo uses git-native hooks via `core.hooksPath`.
 > The pre-commit framework would shadow them. Use `pre-commit run --all-files` instead.
