@@ -1,0 +1,47 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+
+# Build outputs
+dist/
+build/
+out/
+*.log
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Testing
+.coverage
+*.cover
+.pytest_cache/
+htmlcov/
+
+# Package files
+*.egg-info/
+.eggs/
+
+# Claude Code runtime / personal files
+.claude/worktrees/
+*.local.md
+TASKS.md

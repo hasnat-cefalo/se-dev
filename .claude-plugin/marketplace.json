@@ -1,0 +1,16 @@
+{
+  "name": "claude-for-sensa-engineering",
+  "owner": {
+    "name": "Hasnat Abdullah"
+  },
+  "metadata": {
+    "description": "Plugin marketplace for senior software-engineering work at Sensa: Jira-to-PR workflow, code review against house conventions, release notes, plus platform-services, dataops, ml-ops, and observability tooling."
+  },
+  "plugins": [
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/vertical-plugins/dev-workflow",
+      "description": "Senior-engineer daily loop: Jira ticket to PR, code review against Sensa conventions, release notes and changelog, conventional commits"
+    }
+  ]
+}

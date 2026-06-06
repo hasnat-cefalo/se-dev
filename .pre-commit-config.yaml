@@ -1,0 +1,28 @@
+# Optional quality hooks for manual / CI use.
+#
+# IMPORTANT: do NOT run `pre-commit install`. This repo uses git-native hooks
+# via `core.hooksPath = .githooks` (auto-installed by scripts/check.py) to run
+# the plugin version-bump. The pre-commit framework would install its own hook
+# at .git/hooks/pre-commit, which core.hooksPath overrides — silently disabling
+# the version-bump. Instead run on demand:
+#
+#     pre-commit run --all-files
+#
+# CI runs the equivalents (ruff, check.py, gitleaks) regardless.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^scripts/
+      - id: ruff-format
+        files: ^scripts/
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
