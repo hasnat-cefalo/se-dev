@@ -1,0 +1,28 @@
+name: evals
+
+# Static invariant / regression suite for the marketplace (no API key needed).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install pytest pyyaml
+      - name: Invariant suite
+        run: pytest tests/ -q
+      - name: Cookbook dry-run validation
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq jq
+          bash scripts/test-cookbooks.sh

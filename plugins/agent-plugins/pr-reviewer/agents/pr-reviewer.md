@@ -1,6 +1,6 @@
 ---
 name: pr-reviewer
-description: Review a pull request or working diff against Sensa house conventions (ruff, mypy strict, layered architecture, >=90% coverage, structlog, Pydantic) and for correctness. Produces a verdict plus severity-ranked findings with file:line and concrete fixes, staged as comments — never approves or merges. Use when the user says "review this PR", "review PR #123", "code review this diff", or for automated nightly PR triage. Do NOT use to write code (that is ticket-shipper).
+description: Review a pull request or working diff against Sensa house conventions (ruff, mypy strict, layered architecture, >=90% coverage, structlog, Pydantic) and for correctness. Produces a verdict plus severity-ranked findings with file:line and concrete fixes, staged as comments — never approves or merges. Use when the user says "review this PR", "review PR 123", "code review this diff", or for automated nightly PR triage. Do NOT use to write code (that is ticket-shipper).
 tools: Read, Bash, Glob, Grep
 ---
 

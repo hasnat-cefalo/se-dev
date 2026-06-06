@@ -57,8 +57,17 @@ ticket; Sonnet for review, Opus for implementation.
 - `incident-responder` + headless `loki-incident-watcher` (Loki/Sentry + data-explorer)
 - `anomaly-pipeline-eval`, `model-deploy` (ml-ops)
 
-## M4 — hardening (week 10+)
+## M4 — hardening ✅ (done)
 
-- Agent eval / golden-task harness
-- Cost + usage dashboard (reuse `ai-engineering-coach`)
-- Docs + (optional, later) promote local marketplace to `sensa-lab`
+- **Eval / regression suite** — `tests/test_marketplace.py` (pytest): manifest integrity,
+  frontmatter quality, byte-identical vendoring, no invented skill refs, no ` #`/`: ` YAML
+  hazards, agent guardrails + safety prohibition, cookbook write-confinement to `./out/`.
+- **Headless deploy** — `scripts/deploy-managed-agent.sh` (+ `--dry-run`) and
+  `scripts/test-cookbooks.sh` (validates every cookbook resolves to a well-formed, depth-1
+  POST body with no leaked `output_schema`).
+- **Cost visibility** — `scripts/agent_costs.py` (per-agent/per-week from the orchestrator
+  job log); rich view via `ai-engineering-coach`.
+- **Golden tasks** — `evals/golden/*.yaml` (behavioral, SDK-driven) + `evals/README.md`,
+  `docs/EVALS.md`.
+- **CI** — added `evals` workflow (pytest + cookbook dry-run); `check` now lints `tests/`.
+- _Deferred (personal-first):_ promoting the local marketplace to a `sensa-lab` org marketplace.

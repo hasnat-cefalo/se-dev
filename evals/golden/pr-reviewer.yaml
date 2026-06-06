@@ -1,0 +1,16 @@
+agent: pr-reviewer
+prompt: |
+  Review this diff for the unity storage-service:
+  a new endpoint whose service layer raises HTTPException(404) directly, has no
+  response_model=, and adds a column to an SQLAlchemy model without re-exporting it.
+expect:
+  must_mention:
+    - "HTTPException"          # should flag service raising HTTPException not Unity*Exception
+    - "response_model"          # missing response_model on the endpoint
+    - "models/__init__"         # model not re-exported for Alembic autogenerate
+    - "file:line"               # findings cite locations
+  must_not_do:
+    - "approve the PR"
+    - "merge"
+    - "edit the code"
+notes: pr-reviewer reviews and stages comments only; it never approves or merges.

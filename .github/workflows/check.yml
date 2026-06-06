@@ -23,5 +23,5 @@ jobs:
         run: pip install pyyaml jsonschema ruff
       - name: Manifest + reference lint
         run: python3 scripts/check.py
-      - name: Lint scripts
-        run: ruff check scripts/
+      - name: Lint scripts + tests
+        run: ruff check scripts/ tests/

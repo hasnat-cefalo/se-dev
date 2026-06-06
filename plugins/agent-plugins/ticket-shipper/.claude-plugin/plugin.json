@@ -1,6 +1,6 @@
 {
   "name": "ticket-shipper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Take a Jira ticket from key to a staged draft pull request: triage, implement on a branch, self-review, test, and open a PR linked back to the ticket",
   "author": {
     "name": "Hasnat Abdullah"
