@@ -1,0 +1,8 @@
+{
+  "name": "pr-reviewer",
+  "version": "0.1.0",
+  "description": "Review a PR or diff against Sensa conventions and correctness; stage severity-ranked findings as comments without approving or merging",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

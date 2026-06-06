@@ -1,0 +1,32 @@
+name: nightly-pr-triager
+# Review tier → Sonnet (cost-aware; Opus is reserved for implementation agents).
+model: claude-sonnet-4-6
+
+system:
+  # One source, two wrappers: reuse the interactive pr-reviewer prompt verbatim.
+  file: ../../plugins/agent-plugins/pr-reviewer/agents/pr-reviewer.md
+  append: |
+    You are running headless on a schedule. For each open PR in scope, gather the diff,
+    review it, and write a review file at ./out/<pr-number>-review.md via the note-writer
+    subagent. Do NOT post to GitHub or Jira, do NOT approve, and do NOT merge — a human
+    triages your output. Delegate diff gathering to the diff-reader subagent. Return only
+    schema-validated results.
+
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: grep, enabled: true }
+      - { name: glob, enabled: true }
+  - { type: mcp_toolset, mcp_server_name: github, default_config: { enabled: true } }
+
+mcp_servers:
+  - { type: url, name: github, url: "${GITHUB_MCP_URL}" }
+
+skills:
+  - { from_plugin: ../../plugins/agent-plugins/pr-reviewer }
+
+callable_agents:
+  - { manifest: ./subagents/diff-reader.yaml }
+  - { manifest: ./subagents/note-writer.yaml }

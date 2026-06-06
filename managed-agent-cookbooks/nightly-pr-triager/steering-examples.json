@@ -1,0 +1,14 @@
+[
+  {
+    "event": "scheduled.nightly",
+    "description": "List open PRs updated in the last 24h across the configured repos. For each, call diff-reader to gather the diff, review it against Sensa conventions, then call note-writer to stage ./out/<pr>-review.md. Do not post or merge."
+  },
+  {
+    "event": "pr.opened",
+    "description": "A new PR was opened. Triage it immediately: diff-reader -> review -> note-writer, staging a review file for human sign-off."
+  },
+  {
+    "event": "pr.ready_for_review",
+    "description": "A draft PR was marked ready. Re-run the triage so the staged review reflects the final diff."
+  }
+]

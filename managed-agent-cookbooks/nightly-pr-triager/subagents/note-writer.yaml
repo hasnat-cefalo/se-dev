@@ -1,0 +1,33 @@
+name: note-writer
+model: claude-sonnet-4-6
+
+system:
+  text: |
+    You receive review findings and write a single markdown review file to
+    ./out/<pr-number>-review.md (verdict, then severity-ranked findings with file:line and
+    fixes). You do NOT post anywhere, approve, or merge. Return only the schema describing
+    the file you wrote. `posted` is always false — output is staged for a human.
+
+# The only subagent granted Write — and only to ./out/.
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: write, enabled: true }
+
+skills: []
+callable_agents: []
+
+output_schema:
+  type: object
+  additionalProperties: false
+  required: [path, pr_number, finding_count, posted]
+  properties:
+    path:
+      type: string
+      maxLength: 300
+      pattern: '^\./out/[0-9]+-review\.md$'
+    pr_number: { type: integer }
+    finding_count: { type: integer }
+    posted: { type: boolean }

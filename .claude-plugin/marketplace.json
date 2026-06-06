@@ -11,6 +11,16 @@
       "name": "dev-workflow",
       "source": "./plugins/vertical-plugins/dev-workflow",
       "description": "Senior-engineer daily loop: Jira ticket to PR, code review against Sensa conventions, release notes and changelog, conventional commits"
+    },
+    {
+      "name": "ticket-shipper",
+      "source": "./plugins/agent-plugins/ticket-shipper",
+      "description": "Take a Jira ticket from key to a staged draft pull request: triage, implement on a branch, self-review, test, open a PR linked to the ticket"
+    },
+    {
+      "name": "pr-reviewer",
+      "source": "./plugins/agent-plugins/pr-reviewer",
+      "description": "Review a PR or diff against Sensa conventions and correctness; stage severity-ranked findings as comments without approving or merging"
     }
   ]
 }
