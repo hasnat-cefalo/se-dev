@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Senior-engineer daily loop: Jira ticket to PR, code review against Sensa conventions, release notes and changelog, conventional commits",
   "author": {
     "name": "Hasnat Abdullah"

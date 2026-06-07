@@ -1,0 +1,18 @@
+[
+  {
+    "event": "scheduled.poll",
+    "description": "Triage my assigned Jira queue. For each unblocked ticket: ticket-picker selects + pulls context, move it to In Progress, then note-writer stages an implementation brief at ./out/<TICKET-KEY>-plan.md and slack-notify pings my reviewer. Do NOT write code, commit, open a PR, or transition past In Progress — the interactive dev-twin implements in a sandboxed worktree."
+  },
+  {
+    "event": "jira.assigned",
+    "description": "A ticket was just assigned to me. Run the same flow: pick + triage, move to In Progress, stage ./out/<TICKET-KEY>-plan.md, and ping me. Stop at the read + stage tier — never write code or open a PR here."
+  },
+  {
+    "event": "jira.blocked_or_ambiguous",
+    "description": "The triage found blocking ambiguities (ready_to_implement=false). Stage the open questions in the plan file and ping my reviewer via slack-notify; leave the ticket in In Progress for me to clarify. Do not stage an implementation plan as if it were ready."
+  },
+  {
+    "event": "github.pr_merged",
+    "description": "A PR I own was confirmed merged. Transition its Jira ticket to Done via jira-lifecycle (read the board's real transitions first; idempotent). Do not touch any other ticket state."
+  }
+]

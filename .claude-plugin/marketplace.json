@@ -18,6 +18,11 @@
       "description": "Take a Jira ticket from key to a staged draft pull request: triage, implement on a branch, self-review, test, open a PR linked to the ticket"
     },
     {
+      "name": "dev-twin",
+      "source": "./plugins/agent-plugins/dev-twin",
+      "description": "Personal engineering twin: pick a ticket from my Jira queue, run TDD + tests + self-review to a review gate, then on my confirm open the PR, ping Slack, and drive the Jira lifecycle to Done; never merges"
+    },
+    {
       "name": "pr-reviewer",
       "source": "./plugins/agent-plugins/pr-reviewer",
       "description": "Review a PR or diff against Sensa conventions and correctness; stage severity-ranked findings as comments without approving or merging"

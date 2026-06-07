@@ -3,6 +3,14 @@
     "atlassian": {
       "type": "sse",
       "url": "https://mcp.atlassian.com/v1/sse"
+    },
+    "slack": {
+      "type": "http",
+      "url": "${SLACK_MCP_URL}"
+    },
+    "playwright": {
+      "type": "http",
+      "url": "${PLAYWRIGHT_MCP_URL}"
     }
   }
 }

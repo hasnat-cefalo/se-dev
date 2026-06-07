@@ -11,8 +11,8 @@ It is the engineering-domain analog of Anthropic's
 reference repo: the same marketplace architecture (verticals → agents → cookbooks →
 validation rails), rebuilt around real platform-engineering work instead of finance.
 
-> **Status: complete (v0.1).** 5 verticals · 9 agents · 1 connector · 2 headless cookbooks ·
-> 21 skills · 12 commands, behind a 227-check eval suite and 5 CI workflows. See
+> **Status: complete (v0.1).** 5 verticals · 10 agents · 1 connector · 3 headless cookbooks ·
+> 25 skills · 12 commands, behind the eval suite and 5 CI workflows. See
 > [docs/ROADMAP.md](docs/ROADMAP.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and
 > [docs/EVALS.md](docs/EVALS.md).
 
@@ -29,11 +29,12 @@ validation rails), rebuilt around real platform-engineering work instead of fina
 | `ml-ops` | anomaly + forecast model eval, threshold tuning, MLflow, Azure ML deploy |
 
 **Agents** (interactive; the most automatable have a headless twin): `ticket-shipper`,
-`pr-reviewer`, `service-scaffolder`, `migration-author`, `pipeline-builder`,
+`dev-twin`, `pr-reviewer`, `service-scaffolder`, `migration-author`, `pipeline-builder`,
 `tenant-onboarder`, `incident-responder`, `model-evaluator`, `model-deployer`.
+`dev-twin` is the personal end-to-end loop (queue → TDD → review gate → PR + Slack + Jira lifecycle).
 
 **Connector:** `sensa-connectors` — data-explorer (Neo4j + InfluxDB) + storage-service MCP.
-**Headless cookbooks:** `nightly-pr-triager`, `loki-incident-watcher`.
+**Headless cookbooks:** `nightly-pr-triager`, `loki-incident-watcher`, `dev-twin-pilot`.
 
 ## Layout
 
@@ -66,6 +67,7 @@ claude plugin install dev-workflow@claude-for-sensa-engineering
 claude plugin install platform-services@claude-for-sensa-engineering
 # named agents:
 claude plugin install ticket-shipper@claude-for-sensa-engineering
+claude plugin install dev-twin@claude-for-sensa-engineering
 claude plugin install pr-reviewer@claude-for-sensa-engineering
 # Sensa data connectors (used by incident-responder, etc.):
 claude plugin install sensa-connectors@claude-for-sensa-engineering

@@ -1,0 +1,8 @@
+{
+  "name": "dev-twin",
+  "version": "0.1.0",
+  "description": "Personal day-to-day engineering twin: pick a ticket from my Jira queue, drive it through TDD + tests + self-review to a review gate, then on my confirm open the PR, ping Slack, and run the Jira lifecycle to Done",
+  "author": {
+    "name": "Hasnat Abdullah"
+  }
+}

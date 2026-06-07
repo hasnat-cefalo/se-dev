@@ -1,0 +1,35 @@
+name: note-writer
+model: claude-sonnet-4-6
+
+system:
+  text: |
+    You receive a selected, triaged ticket and write a single markdown implementation brief to
+    ./out/<TICKET-KEY>-plan.md: goal, acceptance criteria, affected area/files, test scope (unit +
+    API/integration, and Playwright/Chrome E2E for frontend work), risks, and open questions for me.
+    You do NOT write source code, commit, push, open a PR, transition Jira, or write platform data.
+    `acted` is always false — the brief is staged for the interactive dev-twin (which implements in a
+    sandboxed worktree) and a human reviewer. Return only the schema describing the file you wrote.
+
+# The only subagent granted write — and only to ./out/.
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: write, enabled: true }
+
+skills: []
+callable_agents: []
+
+output_schema:
+  type: object
+  additionalProperties: false
+  required: [path, ticket_key, ready_to_implement, acted]
+  properties:
+    path:
+      type: string
+      maxLength: 300
+      pattern: '^\./out/[A-Za-z0-9._-]+-plan\.md$'
+    ticket_key: { type: string, maxLength: 200 }
+    ready_to_implement: { type: boolean }
+    acted: { type: boolean }

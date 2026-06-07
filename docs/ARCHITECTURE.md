@@ -40,7 +40,7 @@ Key invariants we adopt verbatim:
 | verticals: equity-research, IB, PE, wealth, fund-admin, operations | **dev-workflow, platform-services, dataops, ml-ops, observability** |
 | skills: `earnings-analysis`, `dcf-model` | `code-review`, `alembic-migration`, `fastapi-service-scaffold`, `mage-pipeline`, `loki-incident-triage`, `anomaly-pipeline-eval` |
 | commands: `/earnings`, `/dcf` | `/ship-ticket`, `/review-pr`, `/scaffold-service`, `/migration`, `/triage-incident`, `/release-notes` |
-| agents: `pitch-agent`, `earnings-reviewer` | `ticket-shipper`, `pr-reviewer`, `incident-responder`, `service-scaffolder`, `tenant-onboarder`, `release-manager` |
+| agents: `pitch-agent`, `earnings-reviewer` | `ticket-shipper`, `dev-twin`, `pr-reviewer`, `incident-responder`, `service-scaffolder`, `tenant-onboarder`, `release-manager` |
 | MCP: Daloopa, FactSet | **GitHub, Jira (Atlassian MCP), Slack, Sentry**, + Sensa's own `data-explorer` (Neo4j/InfluxDB) and `storage-service` |
 | `orchestrate.py` / `deploy-managed-agent.sh` | **`jira-claude-orchestrator`** as the headless runtime |
 
@@ -89,10 +89,17 @@ se-dev/                                  # marketplace: claude-for-sensa-enginee
 
 - **Jira** — Atlassian MCP (`searchJiraIssuesUsingJql`, `transitionJiraIssue`,
   `addCommentToJiraIssue`, …) for interactive plugins; the orchestrator keeps its own
-  REST client for headless runs.
+  REST client for headless runs. Most plugins read-only and **leave transitions to humans**;
+  the personal `dev-twin` agent is the one authorized exception — its `jira-lifecycle` skill
+  drives the documented lifecycle (In Progress → In Review → Done), reading the board's real
+  transitions first and never moving a ticket off that path.
 - **GitHub** — `gh` CLI (as the orchestrator already uses) + GitHub MCP for context.
 - **Slack** — the orchestrator's Socket-Mode bot for notifications + slash commands
-  (`/ship`, `/status`, `/triage`).
+  (`/ship`, `/status`, `/triage`); plus a `slack` MCP connector (dev-workflow `.mcp.json`,
+  `${SLACK_MCP_URL}`) that `dev-twin`'s `slack-notify` skill uses to ping a nominated reviewer
+  (`DEV_TWIN_REVIEWER` / `DEV_TWIN_SLACK_CHANNEL`).
+- **Browser E2E** — a `playwright` MCP connector (`${PLAYWRIGHT_MCP_URL}`) drives Chrome against
+  a locally running frontend for `dev-twin`'s `browser-e2e` test gate; local only, never prod.
 - **Sentry** + **`data-explorer` MCP** (Neo4j/InfluxDB) for `incident-responder`.
 - **Secrets** — env-var interpolation `${...}` → Azure Key Vault. `.mcp.json` ships
   empty placeholders; real URLs only under `partner-built/`.
